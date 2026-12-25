@@ -10,6 +10,8 @@ Ansible and Terraform automation for deploying
 nodes, multicast subscribers that filter and forward BSV transactions to
 downstream consumers.
 
+![An operator runs listener-infra to deploy shard-listener nodes that take frames from the multicast fabric and forward the matching ones to consumers](docs/figures/listener-tier.svg)
+
 ```text
 FF05::B:<shard>:9001  ──multicast──▶  shard-listener  ──UDP/TCP──▶  consumer
                                       (this repo deploys)
