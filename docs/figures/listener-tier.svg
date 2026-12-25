@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">listener-infra: deploying shard-listener nodes</title>
+  <desc id="d">An operator edits an inventory and runs the playbook. listener-infra builds and configures shard-listener on each listener node, with a firewall around the fabric interface. The nodes join shard groups on the multicast fabric, filter the frames and forward the matching ones to consumers.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+
+  <!-- fabric -->
+  <rect class="box" x="24" y="53" width="170" height="86" rx="12"/>
+  <text class="h" x="40" y="83">Multicast fabric</text>
+  <text class="s" x="40" y="103">IPv6 groups,</text>
+  <text class="s" x="40" y="120">one for each shard</text>
+
+  <path class="plane" d="M194 96H286" marker-end="url(#b)"/>
+  <text class="lab" x="210" y="84">multicast</text>
+
+  <!-- listener nodes -->
+  <rect class="node" x="290" y="40" width="240" height="112" rx="14"/>
+  <text class="h" x="306" y="66">Listener nodes</text>
+  <text class="s" x="306" y="90">run shard-listener: join shard</text>
+  <text class="s" x="306" y="107">groups, filter the frames,</text>
+  <text class="s" x="306" y="124">forward the ones that match</text>
+
+  <path class="line" d="M530 96H766" marker-end="url(#a)"/>
+  <text class="lab" x="564" y="84">matching frames, UDP or TCP</text>
+
+  <!-- consumers -->
+  <rect class="box" x="770" y="53" width="170" height="86" rx="12"/>
+  <text class="h" x="786" y="83">Consumers</text>
+  <text class="s" x="786" y="103">downstream of the</text>
+  <text class="s" x="786" y="120">fabric, by unicast</text>
+
+  <!-- operator -->
+  <rect class="box" x="24" y="261" width="170" height="86" rx="12"/>
+  <text class="h" x="40" y="291">Operator</text>
+  <text class="s" x="40" y="311">edits the inventory,</text>
+  <text class="s" x="40" y="328">runs the playbook</text>
+
+  <path class="line" d="M194 304H286" marker-end="url(#a)"/>
+
+  <!-- this repository -->
+  <rect class="key" x="290" y="254" width="240" height="100" rx="12"/>
+  <text class="w" x="306" y="286">listener-infra</text>
+  <text class="wb" x="306" y="309">Ansible roles and playbooks,</text>
+  <text class="wb" x="306" y="326">Terraform modules</text>
+
+  <path class="line" d="M410 254V156" marker-end="url(#a)"/>
+  <text class="lab" x="424" y="198">deploys to Ubuntu 24.04,</text>
+  <text class="lab" x="424" y="214">Debian 13 or FreeBSD 14</text>
+
+  <path class="line" d="M530 304H626" marker-end="url(#a)"/>
+
+  <!-- what a node gets -->
+  <rect class="box" x="630" y="248" width="310" height="112" rx="12"/>
+  <text class="h" x="646" y="274">Each node gets</text>
+  <text class="s" x="646" y="298">shard-listener, built and run as a service,</text>
+  <text class="s" x="646" y="315">a firewall around its fabric interface,</text>
+  <text class="s" x="646" y="332">host tuning, and BGP if switched on</text>
+</svg>
