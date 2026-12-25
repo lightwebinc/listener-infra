@@ -19,10 +19,10 @@ concurrency:
 
 jobs:
   ansible:
-    uses: lightwebinc/ci/.github/workflows/ansible-lint.yml@5de03747eaeb8385fde504087a3e78c0e221d2df # v0.8.1
+    uses: lightwebinc/ci/.github/workflows/ansible-lint.yml@55ab3aeb944123dd61d187a606b0000f6a265c18 # v0.8.3
 
   terraform:
-    uses: lightwebinc/ci/.github/workflows/terraform.yml@5de03747eaeb8385fde504087a3e78c0e221d2df # v0.8.1
+    uses: lightwebinc/ci/.github/workflows/terraform.yml@55ab3aeb944123dd61d187a606b0000f6a265c18 # v0.8.3
     with:
       dirs: '["terraform/modules/listener-node", "terraform/modules/bgp", "terraform/examples/generic", "terraform/examples/aws-ec2"]'
       trivyignores: terraform/examples/aws-ec2/.trivyignore
