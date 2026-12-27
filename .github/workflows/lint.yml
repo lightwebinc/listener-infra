@@ -20,6 +20,11 @@ concurrency:
 jobs:
   ansible:
     uses: lightwebinc/ci/.github/workflows/ansible-lint.yml@5de03747eaeb8385fde504087a3e78c0e221d2df # v0.8.1
+    with:
+      # Collections come from their GitHub release tags, not galaxy.ansible.com, so a
+      # Galaxy outage cannot fail lint. --no-deps keeps the resolver off Galaxy;
+      # the last one is community.general's one dependency. Bump deliberately.
+      collections: "--no-deps git+https://github.com/ansible-collections/community.general.git,14.1.0 git+https://github.com/ansible-collections/ansible.posix.git,2.2.2 git+https://github.com/ansible-collections/community.library_inventory_filtering.git,1.1.5"
 
   terraform:
     uses: lightwebinc/ci/.github/workflows/terraform.yml@5de03747eaeb8385fde504087a3e78c0e221d2df # v0.8.1
