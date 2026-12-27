@@ -204,7 +204,7 @@ working.
 |---|---|---|
 | `beef_max_object_bytes` | `""` | BEEF_MAX_OBJECT_BYTES: per-object bound for BEEF reassembly, at least the largest object any ingress admits (binary default 1048576) |
 | `bridging_window` | `""` | BRIDGING_WINDOW: reserved for the live-resharding bridging mode; parsed, unused |
-| `control_group_compat` | `""` | CONTROL_GROUP_COMPAT: asm-only \| both (binary default) \| derived; BRC-129 control-group prefix during the FF0x to FF3x move |
+| `control_group_compat` | `""` | CONTROL_GROUP_COMPAT: asm-only \| both (binary default) \| derived; BRC-129 control-group prefix, from listener v1.39.0 all three yield the same `FF0X::B` control groups |
 | `lane_beef` | `""` | LANE_BEEF: TCP host:port for BRC-149 BEEF delivery records |
 | `lane_block` | `""` | LANE_BLOCK: TCP host:port for BRC-144 block objects |
 | `lane_header` | `""` | LANE_HEADER: TCP host:port for bare 80-byte block headers (BRC-135 payload) |
