@@ -21,8 +21,8 @@
     - { name: net.ipv6.conf.all.force_mld_version, value: "2" }
     # Per-socket source-filter cap. Linux default 64 is below production
     # SSM publisher count; raise to networking_mld_max_msf
-    # (default 1024 ≈ 2× expected fleet). Required by Posture B/C/D
-    # of the SSM Support Plan; no-op in ASM mode.
+    # (default 1024 ≈ 2× expected fleet). Required by SSM postures B/C/D
+    # (bsv-multicast DESIGN.md, Source-Specific Multicast); no-op in ASM mode.
     - { name: net.ipv6.mld_max_msf, value: "{{ networking_mld_max_msf | default('1024') }}" }
 
 # Ubuntu preinstalls netplan; Debian does not. The role owns its presence so
