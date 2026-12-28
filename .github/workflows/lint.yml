@@ -44,7 +44,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y nftables ansible
-          ansible-galaxy collection install community.general ansible.posix
+          # Collections from their GitHub release tags, never galaxy.ansible.com. --no-deps
+          # keeps the resolver off Galaxy; --force replaces any copy a persistent runner
+          # kept from an earlier job. Same pins as the ansible job. Bump deliberately.
+          ansible-galaxy collection install --force --no-deps \
+            "git+https://github.com/ansible-collections/community.general.git,14.1.0" \
+            "git+https://github.com/ansible-collections/ansible.posix.git,2.2.2" \
+            "git+https://github.com/ansible-collections/community.library_inventory_filtering.git,1.1.5"
 
       - name: Render template with fixture vars
         run: |
