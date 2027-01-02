@@ -100,7 +100,7 @@ Every variable in `group_vars/all.yml`, with its default.
 |---|---|---|
 | `listen_port` | `9001` | Matches proxy's `egress_port` |
 | `beacon_enabled` | `true` | Join beacon group and discover retry endpoints dynamically |
-| `beacon_port` | `9300` | UDP port for ADVERT beacons (must match nack_port on retry endpoints) |
+| `beacon_port` | `9300` | UDP port for ADVERT beacons (must equal beacon_port on retry endpoints) |
 | `beacon_scope` | `site` | Multicast scope for beacon group join: link \| site \| org \| global |
 | `subtree_groups` | `""` | Comma-separated 32-char hex GroupIDs; empty = disabled |
 | `subtree_group_default_ttl` | `900s` | TTL for entries whose announcement carries TTL=0 |
