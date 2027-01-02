@@ -11,7 +11,7 @@ listener_repo: "https://github.com/lightwebinc/shard-listener.git"
 # Pin to a release tag; "main" floats and makes a rebuild non-reproducible.
 # Keep terraform/modules/listener-node/variables.tf `listener_version` in step:
 # the module passes it as --extra-vars, which outranks this file.
-listener_version: "v1.39.0"
+listener_version: "v1.40.0"
 listener_install_dir: "/opt/shard-listener"
 listener_bin_dir: "/usr/local/bin"
 listener_user: "shard-listener"
@@ -23,7 +23,7 @@ listener_force_build: false
 
 # Go toolchain version (used when building from source)
 # Must be >= the `go` directive in shard-listener's go.mod at listener_version
-# (v1.39.0 requires 1.26.2); the service builds with golang:1.27 in its own CI.
+# (v1.40.0 requires 1.26.2); the service builds with golang:1.27 in its own CI.
 go_version: "1.27.5"
 go_install_dir: "/usr/local/go"
 
@@ -35,7 +35,7 @@ listen_port: 9001               # UDP port for multicast receive (matches proxy 
 
 # Beacon discovery (dynamic retry endpoint registry via ADVERT datagrams)
 beacon_enabled: true            # Join beacon group and discover retry endpoints dynamically
-beacon_port: 9300               # UDP port for ADVERT beacons (must match nack_port on retry endpoints)
+beacon_port: 9300               # UDP port for ADVERT beacons (must equal beacon_port on retry endpoints)
 beacon_scope: "site"            # Multicast scope for beacon group join: link | site | org | global
 
 # Subtree group announcements (BRC-127 dynamic filtering)
